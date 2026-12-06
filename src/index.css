@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+/*
+ * Visual identity: "modern Filipino neighborhood store"
+ *  - Deep emerald green (primary)  - Cream / off-white (secondary)
+ *  - Warm mango yellow (accent)    - Charcoal text
+ */
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Courier New", monospace;
+
+  --color-cream-50: #fffdf7;
+  --color-cream-100: #fdf8ec;
+  --color-cream-200: #f7eed6;
+  --color-cream-300: #eedfb9;
+
+  --color-mango-100: #fff4cc;
+  --color-mango-300: #ffd75e;
+  --color-mango-400: #fcc634;
+  --color-mango-500: #f4b01c;
+  --color-mango-600: #d48f06;
+
+  --color-ink: #1f2a2e;
+  --color-ink-soft: #4b5a5f;
+
+  --shadow-card: 0 1px 2px rgb(16 40 32 / 0.04), 0 4px 16px -6px rgb(16 40 32 / 0.08);
+  --shadow-lift: 0 2px 4px rgb(16 40 32 / 0.06), 0 12px 28px -10px rgb(16 40 32 / 0.18);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-stone-100 text-ink antialiased;
+}
+
+/* Store awning: alternating green / cream stripes with a scalloped edge */
+.awning {
+  height: 18px;
+  background: repeating-linear-gradient(90deg, #065f46 0 22px, #fdf8ec 22px 44px);
+  -webkit-mask: radial-gradient(11px 7px at 50% 100%, #0000 97%, #000) 0 0 / 22px 100%;
+  mask: radial-gradient(11px 7px at 50% 100%, #0000 97%, #000) 0 0 / 22px 100%;
+}
+
+.awning-sm {
+  height: 10px;
+  background: repeating-linear-gradient(90deg, #065f46 0 14px, #fdf8ec 14px 28px);
+}
+
+/* Reusable building blocks (Tailwind v4 custom utilities) */
+@utility card {
+  @apply rounded-2xl border border-stone-200/80 bg-white shadow-card;
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-primary {
+  @apply btn bg-emerald-700 text-white shadow-sm hover:bg-emerald-800 active:bg-emerald-900;
+}
+@utility btn-accent {
+  @apply btn bg-mango-400 text-ink shadow-sm hover:bg-mango-500;
+}
+@utility btn-secondary {
+  @apply btn border border-stone-300 bg-white text-ink hover:bg-stone-50;
+}
+@utility btn-danger {
+  @apply btn bg-red-600 text-white hover:bg-red-700;
+}
+@utility btn-ghost {
+  @apply btn text-ink-soft hover:bg-stone-100 hover:text-ink;
+}
+@utility input {
+  @apply w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-stone-400 transition focus:border-emerald-600 focus:outline-none focus:ring-4 focus:ring-emerald-600/15;
+}
+@utility input-error {
+  @apply border-red-400 focus:border-red-500 focus:ring-red-500/15;
+}
+@utility label {
+  @apply mb-1.5 block text-xs font-semibold uppercase tracking-wide text-ink-soft;
+}
+@utility table-head {
+  @apply bg-cream-100 text-left text-[11px] font-semibold uppercase tracking-wider text-ink-soft;
+}
+
+/* Simple entrance animation for toasts and modals */
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.animate-pop-in {
+  animation: pop-in 0.18s ease-out;
+}
+
+@keyframes flash-row {
+  from {
+    background-color: rgb(255 244 204);
+  }
+  to {
+    background-color: transparent;
+  }
+}
+.animate-flash {
+  animation: flash-row 1.2s ease-out;
+}
